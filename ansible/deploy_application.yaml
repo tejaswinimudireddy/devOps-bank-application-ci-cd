@@ -1,0 +1,14 @@
+```yaml
+---
+- name: Deploy Bank Application Docker Container
+  hosts: docker
+  become: yes
+
+  tasks:
+    - name: Create and start Bank Application container
+      community.docker.docker_container:
+        name: bank-application
+        image: projectapp:latest
+        state: started
+        restart_policy: unless-stopped
+```
