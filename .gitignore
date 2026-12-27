@@ -1,0 +1,38 @@
+```gitignore
+# Maven build files
+target/
+*.war
+*.jar
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# SSH private keys
+*.pem
+id_rsa
+id_ed25519
+
+# Local configuration
+application-local.properties
+```
