@@ -1,0 +1,12 @@
+```yaml
+---
+- name: Create Docker Image
+  hosts: ansible
+  become: yes
+
+  tasks:
+    - name: Build Docker image
+      command: docker build -t projectapp:latest .
+      args:
+        chdir: /opt/docker
+```
