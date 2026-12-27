@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent any
 
@@ -6,40 +5,40 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out Bank Application source code'
-                checkout scm
+                git branch: 'main',
+                    url: 'YOUR_GITHUB_REPOSITORY_URL'
             }
         }
 
-        stage('Build') {
+        stage('Maven Build') {
             steps {
-                echo 'Building Bank Application using Maven'
                 sh 'mvn clean package'
             }
         }
 
-        stage('Test') {
+        stage('Archive Application') {
             steps {
-                echo 'Running application tests'
-                sh 'mvn test'
+                archiveArtifacts artifacts: 'target/*.war',
+                                 fingerprint: true
             }
         }
 
-        stage('Archive') {
+        stage('Docker Build') {
             steps {
-                archiveArtifacts artifacts: 'target/*', fingerprint: true
+                sh 'docker build -t projectapp:latest .'
             }
         }
     }
 
     post {
         success {
-            echo 'Bank Application pipeline completed successfully!'
+            echo 'Maven build and Docker image creation completed!'
         }
 
         failure {
-            echo 'Bank Application pipeline failed. Check the console output.'
+            echo 'Pipeline failed. Check the Jenkins console output.'
         }
     }
+}
 }
 ```
